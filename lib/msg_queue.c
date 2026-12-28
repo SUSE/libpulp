@@ -135,7 +135,7 @@ msgq_vpush(const char *format, va_list arglist)
  * Implement this here because we have a common library that is compiled once
  * for both libpulp.so and tools.
  *
- * @param format  printf formated message
+ * @param format  printf formatted message
  */
 void
 ulp_warn(const char *format, ...)

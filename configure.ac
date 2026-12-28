@@ -157,7 +157,7 @@ AC_DEFINE(ENABLE_STACK_CHECK, 0, [Disable stack checking routines]))
 # Enable a gdb interface so that livepatches can be triggered within gdb.
 AC_ARG_ENABLE(gdb-interface,
 AS_HELP_STRING([--enable-gdb-interface],
-[build and exposes an interface for livepatching withing gdb. [default=no]]),
+[build and exposes an interface for livepatching within gdb. [default=no]]),
 [enable_gdb_interface=yes],
 [enable_gdb_interface=no; break])
 

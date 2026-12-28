@@ -31,7 +31,7 @@ static int remote_pid;
 
 /** @brief Interpret WRITE instruction.
  *
- * @param insn    Instruction to interpet. Must be a WRITE instruction.
+ * @param insn    Instruction to interpret. Must be a WRITE instruction.
  *
  * @return        Size of interpreted instruction.
  */
@@ -55,7 +55,7 @@ insn_interpret_write(struct ulp_insn *insn)
  *
  * @param queue       Queue object to write to.
  * @param queue_addr  Address of the queue on the remote process.
- * @parma pid         Pid of the remote process.
+ * @param pid         Pid of the remote process.
  *
  * @return            0 if success, anything else otherwise.
  */
@@ -94,12 +94,12 @@ insnq_get_from_remote_process(insn_queue_t *queue, Elf64_Addr queue_addr,
 
 /** @brief Update the instruction queue on the remote process.
  *
- * This function will update the remote process queue, basically reseting it
+ * This function will update the remote process queue, basically resetting it
  * for the next patch.
  *
  * @param queue       Queue object.
  * @param queue_addr  Address of the queue on the remote process to write to.
- * @parma pid         Pid of the remote process.
+ * @param pid         Pid of the remote process.
  *
  * @return            0 if success, anything else otherwise.
  */
@@ -175,7 +175,7 @@ insnq_interpret_from_process_(int pid, Elf64_Addr queue_addr)
   static insn_queue_t queue;
 
   if (queue_addr == 0) {
-    /* Libpulp is old and do not have a instruction queue.  */
+    /* Libpulp is old and does not have an instruction queue.  */
     return EOLDLIBPULP;
   }
 

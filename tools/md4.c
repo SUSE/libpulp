@@ -156,7 +156,7 @@ MD4(char *input, uint64_t length)
     for (int j = 0; j < 16; j++) {
       X[j] = 0;
 
-      /* Read 4 bytes in little-endian order to make up a work. */
+      /* Read 4 bytes in little-endian order to make up a word. */
       for (int k = 0; k < 4; k++) {
         X[j] = X[j] << BYTE_LENGTH;
         X[j] = X[j] | (0x00ff & *(bufptr + (3 - k)));

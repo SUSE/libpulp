@@ -46,7 +46,7 @@
 /** Length of build id, in bytes.  */
 #define BUILDID_LEN 20
 
-/** Intel endbr64 instruction optcode.  */
+/** Intel endbr64 instruction opcode.  */
 #define INSN_ENDBR64 0xf3, 0x0f, 0x1e, 0xfa
 
 /** Free whatever pointer given and set it to NULL.  */
@@ -87,7 +87,7 @@ struct ulp_dependency
   struct ulp_dependency *next;
 };
 
-/** Libpulp version type.  The tripplet is incoded here, with a maximum value
+/** Libpulp version type.  The triplet is encoded here, with a maximum value
     of 65535.65535.65535.  */
 typedef uint64_t ulp_version_t;
 
@@ -101,7 +101,7 @@ ulp_version_t ulp_version_from_string(char *str);
 /** @brief Construct string from ulp_version object.  */
 const char *ulp_version_as_string(ulp_version_t ver);
 
-/* Functions present in libcommon, linked agaist both libpulp.so and tools.  */
+/* Functions present in libcommon, linked against both libpulp.so and tools.  */
 const char *get_basename(const char *);
 
 const char *buildid_to_string(const unsigned char[BUILDID_LEN]);

@@ -46,10 +46,10 @@ align_to(int val, int bytes)
 /** @brief Get memory area to write an instruction to in the queue.
  *
  * This function will retrieve an area of memory in the queue object in which
- * an instruction of size `msg_size` can be writen to. The instruction is
+ * an instruction of size `msg_size` can be written to. The instruction is
  * appended to the end of the queue, and depending of the queue attribute
  * `discard_old_content` it may return NULL if there is pending operations in
- * the queue, or overwrite the instruction that is on the begining of the
+ * the queue, or overwrite the instruction that is on the beginning of the
  * queue. In case the instruction do not fit in the queue, NULL is returned.
  *
  * @param queue     The instruction queue object.
@@ -152,7 +152,7 @@ insnq_insert_write(void *addr, int n, const void *bytes)
  *
  * When a livepatch is triggered, the instruction queue must be empty in order
  * to safely insert instructions on it.  Otherwise, this means something bad
- * occured on ulp side which prevented the queue to be updated after the insns
+ * occurred on ulp side which prevented the queue to be updated after the insns
  * were executed.
  *
  * This function will block livepatching if not empty.
@@ -179,7 +179,7 @@ insnq_ensure_emptiness(void)
 
 /*
  * Read one line from FD into BUF, which must be pre-allocated and large
- * enough to hold LEN characteres. The offset into FD is advanced by the
+ * enough to hold LEN characters. The offset into FD is advanced by the
  * amount of bytes read.
  *
  * @return  -1 on error, 0 on End-of-file, or the amount of bytes read.
@@ -222,7 +222,7 @@ read_line(int fd, char *buf, size_t len)
 /* @brief Retrieves the memory protection bits of the page containing ADDR.
  *
  * @param addr    Address of the page.
- * @return        If errors ocurred, return -1.
+ * @return        If errors occurred, return -1.
  */
 static int __attribute((unused))
 memory_protection_get(uintptr_t addr)
@@ -280,7 +280,7 @@ memory_protection_get(uintptr_t addr)
 
 /** @brief Interpret WRITE instruction.
  *
- * @param insn    Instruction to interpet. Must be a WRITE instruction.
+ * @param insn    Instruction to interpret. Must be a WRITE instruction.
  *
  * @return        Size of interpreted instruction.
  */

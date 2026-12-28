@@ -341,7 +341,7 @@ add_dependency(struct ulp_metadata *ulp, struct ulp_dependency *dep,
   }
 
   if (fread(&dep->dep_id, sizeof(char), 32, file) < 32) {
-    WARN("Unable to read depedency build id.");
+    WARN("Unable to read dependency build id.");
     return 0;
   }
 
@@ -1234,7 +1234,7 @@ run_packer(struct arguments *arguments)
   }
 
   if (!write_reverse_patch(&ulp, arguments->livepatch)) {
-    WARN("Error gerenating reverse live patch.\n");
+    WARN("Error generating reverse live patch.\n");
     ret = 1;
     goto tmpfile_clean;
   }

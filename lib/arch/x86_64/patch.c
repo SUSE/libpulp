@@ -30,7 +30,7 @@
 #include "lib/ulp.h"
 #include "arch/x86_64/arch_common.h"
 
-/** Intel endbr64 instruction optcode.  */
+/** Intel endbr64 instruction opcode.  */
 static const uint8_t insn_endbr64[] = {INSN_ENDBR64};
 
 /* clang-format off */

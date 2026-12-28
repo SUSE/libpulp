@@ -34,7 +34,7 @@
 /** The ULP instruction queue.  This works as follows:
  * 1- Libpulp write instructions that should be executed on the `ulp` tool
  * side. The main reason why this exists is because some processes are launched
- * with systemd memory protection mechanism, and a way to circunvent that is to
+ * with systemd memory protection mechanism, and a way to circumvent that is to
  * ptrace from an external process.
  *
  * 2- the `ulp` tool interpret the instructions after libpulp finishes
@@ -99,7 +99,7 @@ struct ulp_insn_print
   char bytes[];
 };
 
-/** A write instruction.  Writes into the address the amout of `n` bytes given
+/** A write instruction.  Writes into the address the amount of `n` bytes given
     in bytes into the target process.  */
 struct ulp_insn_write
 {

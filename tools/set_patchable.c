@@ -52,7 +52,7 @@ run_enable_disable_patching(struct ulp_process *p)
 /** @brief Enable or disable livepatching on remote process.
  *
  * Given a remote process `p`, this function will enable or disable the
- * livepatch capabilites of `p` according to `enable` variable.
+ * livepatch capabilities of `p` according to `enable` variable.
  *
  * @param p        Process to enable/disable livepatching.
  * @param enable   Enable or disable livepatching.
