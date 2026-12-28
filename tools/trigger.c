@@ -687,7 +687,7 @@ get_command_option_trigger(void)
     { "timeout", ULP_OP_TIMEOUT, "t", 0,
       "Set trigger timeout to t seconds (default 200s)", 0 },
     { "disable-summarization", ULP_OP_DISABLE_SUMMARIZATION, 0, 0,
-      "Disable trigger ouput summarization", 0 },
+      "Disable trigger output summarization", 0 },
     { "recursive", ULP_OP_RECURSIVE, 0, 0, "Search for patches recursively", 0 },
     { "root", 'R', "PREFIX", 0,
       "Append prefix to livepatch path when passing it to target process", 0 },

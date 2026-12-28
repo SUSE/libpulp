@@ -298,7 +298,7 @@ get_list_of_symbols_in_section(Elf *elf, Elf_Scn *s)
 /** @brief Build list of symbols in the elf object.
  *
  * The ELF object have a list of exported symbols and may have a list of
- * private symbols in their .dynsym and .symtab sections, respectivelly.
+ * private symbols in their .dynsym and .symtab sections, respectively.
  * This function will list all symbols from both sections and return a list
  * with all of them.
  *
@@ -356,7 +356,7 @@ parse_so_elf(const char *target_path)
   /* Load the build id of elf object.  */
   unsigned buildid_len = 0;
   if (get_elf_buildid(elf, (char *)so_info->buildid, &buildid_len)) {
-    WARN("Elf in %s do not have a build id.", target_path);
+    WARN("Elf in %s does not have a build id.", target_path);
     FREE_AND_NULLIFY(so_info);
     goto clean_elf;
   }
@@ -386,7 +386,7 @@ clean_elf:
  *
  * @param symbol_array             Object containing the array of symbols.
  *
- * @return struct symbol list of symbols, or NULL if an error occured.
+ * @return struct symbol list of symbols, or NULL if an error occurred.
  */
 static struct symbol *
 parse_symbols_json(json_object *symbol_array)

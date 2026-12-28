@@ -45,7 +45,7 @@ typedef int ulp_error_t;
 #define ENOPENTRY     262 /** Unable to find process entry address.  */
 #define ENOLIBPULP    263 /** Libpulp not found.  */
 #define ETHRDATTACH   264 /** Thread attach failure.  */
-#define ETHRDDETTACH  265 /** Thread dettach failure.  */
+#define ETHRDDETTACH  265 /** Thread detach failure.  */
 #define EINVALIDULP   266 /** Invalid ULP file.  */
 #define ENOOLDFUNC    267 /** To be patched function not found.  */
 #define ENONEWFUNC    268 /** New function not found.  */
@@ -85,7 +85,7 @@ typedef int ulp_error_t;
     "Unable to find process entry address", \
     "Libpulp not found in target process", \
     "Thread attach failure", \
-    "Thread dettach failure", \
+    "Thread detach failure", \
     "Invalid .ulp file", \
     "To be patched function not found", \
     "New function not found", \

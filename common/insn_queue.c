@@ -28,7 +28,7 @@
 
 /** @brief Interpret a print instruction.
  *
- * @param insn    Instruction to interpet. Must be a print instruction.
+ * @param insn    Instruction to interpret. Must be a print instruction.
  *
  * @return        Size of interpreted instruction.
  */
@@ -43,7 +43,7 @@ insn_interpret_print(struct ulp_insn *insn)
 
 /** @brief Interpret NOP instruction.
  *
- * @param insn    Instruction to interpet. Must be a NOP instruction.
+ * @param insn    Instruction to interpret. Must be a NOP instruction.
  *
  * @return        Size of interpreted instruction (always 1 byte).
  */

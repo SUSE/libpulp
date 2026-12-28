@@ -642,7 +642,7 @@ parse_dynobj_elf_headers(struct ulp_process *p, struct ulp_dynobj *obj)
 
   /* Sanity check if process header size is valid.  */
   if (ehdr.e_phentsize != sizeof(ElfW(Phdr))) {
-    DEBUG("Invalid phdr readed");
+    DEBUG("Invalid phdr read");
     return ENOPHDR;
   }
 
@@ -1040,7 +1040,7 @@ get_loaded_symbol_addr_from_disk(struct ulp_dynobj *obj, const char *sym)
 }
 
 /* Calculates the load bias of PROCESS, i.e. the difference between the
- * adress of _start in the elf file and in memory. Returns 0 on success.
+ * address of _start in the elf file and in memory. Returns 0 on success.
  */
 int
 dig_load_bias(struct ulp_process *process)
@@ -1663,8 +1663,8 @@ patch_applied(struct ulp_process *process, unsigned char *id, int *result)
 /*
  * Jacks into PROCESS and installs the live patch pointed to by the
  * METADATA file. Returns 0 on success; EAGAIN if live patching was
- * avoided due to the risk of a deadlock; 1 if a common error ocurred;
- * and -1 if a fatal error ocurred, which means that the target process
+ * avoided due to the risk of a deadlock; 1 if a common error occurred;
+ * and -1 if a fatal error occurred, which means that the target process
  * might have been put into an inconsistent state and should be
  * terminated.
  *
@@ -2428,7 +2428,7 @@ library_range_detect(pid_t pid, char *library, uintptr_t *range_start,
  * no threads are within the target library, the live patch can be applied
  * without consistency concerns. Returns 0 if no frame in any of the threads
  * currently sits within the target library, 1 if any frame does, or -1 if some
- * error ocurred during the unwinding of the stacks.
+ * error occurred during the unwinding of the stacks.
  *
  * WARNING: this function is in the critical section, so it can only be
  * called after successful thread hijacking.
