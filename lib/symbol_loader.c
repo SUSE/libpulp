@@ -146,6 +146,7 @@ dl_find_symbol(struct dl_phdr_info *info, size_t size, void *data)
   Elf64_Sym *dynsym = NULL;
   const char *dynstr = NULL;
   int *hash_addr;
+  uint32_t *gnu_hash_addr = NULL;
 
   int i;
   int num_symbols = 0;
@@ -221,8 +222,38 @@ dl_find_symbol(struct dl_phdr_info *info, size_t size, void *data)
             hash_addr = (int *)dyn->d_un.d_ptr;
             num_symbols = hash_addr[1]; /* Get nchains.  */
             break;
+
+          case DT_GNU_HASH:
+            gnu_hash_addr = (uint32_t *)dyn->d_un.d_ptr;
+            break;
         }
       }
+    }
+  }
+
+  /* Fallback to DT_GNU_HASH when DT_HASH is absent (--hash-style=gnu).  */
+  if (num_symbols == 0 && gnu_hash_addr != NULL) {
+    uint32_t nbuckets = gnu_hash_addr[0];
+    uint32_t symoffset = gnu_hash_addr[1];
+    uint32_t bloom_size = gnu_hash_addr[2];
+    const Elf64_Addr *bloom = (const Elf64_Addr *)(gnu_hash_addr + 4);
+    const uint32_t *buckets = (const uint32_t *)(bloom + bloom_size);
+    const uint32_t *chains = buckets + nbuckets;
+    uint32_t max_idx = 0;
+
+    for (uint32_t b = 0; b < nbuckets; b++) {
+      if (buckets[b] > max_idx)
+        max_idx = buckets[b];
+    }
+    if (max_idx >= symoffset) {
+      uint32_t chain_idx = max_idx - symoffset;
+      while ((chains[chain_idx] & 1) == 0) {
+        chain_idx++;
+        max_idx++;
+      }
+      num_symbols = (int)(max_idx + 1);
+    } else {
+      num_symbols = (int)symoffset;
     }
   }
 
